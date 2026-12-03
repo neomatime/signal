@@ -12,6 +12,7 @@ The prototype is built so a real backend can replace the mocks without touching 
 
 | Domain | Real implementation needs |
 | --- | --- |
+| Sign-in (`AuthService`) | Server-side credential check over HTTPS; Microsoft Entra ID via server-side OIDC redirect; httpOnly session cookie replacing the demo session; server-enforced route authorisation |
 | Auth & team | OIDC/SAML sign-in; server-side role checks (mirror `config/permissions.config.ts`); invitation emails |
 | Content & approvals | REST/GraphQL CRUD; server-side version + approval invalidation (`lib/approval.ts` is the reference); media upload to object storage (replace `lib/storage/media-db.ts`) |
 | Scheduling & publishing | Job queue (scheduled publish at UTC instant); per-platform publishers; webhook-driven status updates (published/failed) |

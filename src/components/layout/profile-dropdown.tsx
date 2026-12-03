@@ -2,13 +2,13 @@ import { LogOut, Settings, User } from 'lucide-react';
 import { useNavigate } from 'react-router';
 import { Avatar } from '@/components/shared/brand';
 import { DropdownMenu } from '@/components/ui/dropdown-menu';
+import { authService } from '@/services';
 import { useUserStore } from '@/stores/user-store';
 
 /** Profile and Settings live only here — never in primary navigation. */
 export function ProfileDropdown() {
   const navigate = useNavigate();
   const user = useUserStore((s) => s.user);
-  const setSignedIn = useUserStore((s) => s.setSignedIn);
   return (
     <DropdownMenu
       label="Account menu"
@@ -27,8 +27,8 @@ export function ProfileDropdown() {
           separatorBefore: true,
           danger: true,
           onSelect: () => {
-            setSignedIn(false);
-            navigate('/sign-in');
+            authService.signOut();
+            navigate('/login', { replace: true });
           },
         },
       ]}

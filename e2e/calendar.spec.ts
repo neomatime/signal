@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { useDemoSession } from './support';
+
+test.beforeEach(async ({ page }) => useDemoSession(page));
 
 test('calendar shows a Monday-first month and switches views', async ({ page }) => {
   await page.goto('/calendar');

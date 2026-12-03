@@ -26,6 +26,18 @@ Motion explains change; it never decorates. All values come from `src/config/mot
 - **Agent typing:** `TypewriterText` for AI replies, with the full text available immediately to screen readers.
 - **Drag and drop:** the dragged chip follows the pointer, and the day under it highlights with the soft accent tint.
 
+## Public pages
+
+- **Landing entrance:**
+  1. The navigation fades in.
+  2. The eyebrow, heading, description and buttons rise in sequence.
+  3. The four features stagger in, 90ms apart.
+  - The background image is never animated.
+- **Landing to login:** the landing content exits upward while the two background images crossfade (700ms). The sign-in header and form then reveal.
+- **Login to app:** the form fades out, a layer in the app's background colour fades in (450ms), and the Overview takes over. The timing runs on a timer rather than animation callbacks, so it always completes.
+- **Dropdowns:** a 220ms fade, a small rise and scale, and a 180° chevron turn.
+- **Sign-in feedback:** validation messages expand into place, and the show/hide password icon crossfades.
+
 ## Reduced motion
 
 - `MotionConfig reducedMotion` follows Profile → Motion: "Match system", "Reduced" or "Full".

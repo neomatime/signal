@@ -101,3 +101,18 @@ describe('permissions and roles', () => {
     expect(() => workspaceService.updateWorkspace({ plan: useWorkspaceStore.getState().workspace.plan })).toThrow(/administrators/i);
   });
 });
+
+describe('demonstration authentication', () => {
+  it('rejects short passwords, signs in otherwise, and never stores the password', async () => {
+    const { authService } = await import('@/services');
+    const { useAuthenticationStore } = await import('@/stores/authentication-store');
+    authService.signOut();
+    await expect(authService.signIn({ email: 'a@b.co', password: 'short' })).rejects.toThrow(/incorrect/i);
+    expect(useAuthenticationStore.getState().session).toBeNull();
+    const session = await authService.signIn({ email: 'A@B.co', password: 'long-enough' });
+    expect(session).toMatchObject({ method: 'password', email: 'a@b.co' });
+    expect(JSON.stringify(localStorage)).not.toContain('long-enough');
+    authService.signOut();
+    expect(useAuthenticationStore.getState().session).toBeNull();
+  });
+});

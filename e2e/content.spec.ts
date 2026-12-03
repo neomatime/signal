@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { useDemoSession } from './support';
+
+test.beforeEach(async ({ page }) => useDemoSession(page));
 
 test('create a draft, validate, and find it in the library', async ({ page }) => {
   await page.goto('/content-studio');

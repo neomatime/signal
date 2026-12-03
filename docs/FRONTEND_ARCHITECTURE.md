@@ -63,6 +63,17 @@ Component ──calls──▶ services (index.ts) ──▶ mock service ──
 - Services re-check permissions, so hiding a button is never the only safeguard.
 - Users cannot change their own role. Nobody can assign a role above their own. The workspace always keeps at least one owner.
 
+## Public pages and demo authentication
+
+- **Shared public layout.** `/` and `/login` share `components/layout/public-layout.tsx`.
+  - Both supplied backgrounds stay mounted and crossfade, so the landing-to-login move is one continuous scene.
+  - While it is mounted, `ui-store.publicSurface` forces the dark theme for dialogs and toasts. The user's app theme preference is untouched.
+- **Demo session.** `stores/authentication-store.ts` holds a `DemoSession` (method, email, start time), never a credential.
+  - `services/mock/mock-auth.service.ts` implements `contracts/auth-service.ts`.
+  - A real backend swaps in server-side credential checks and a Microsoft Entra ID (OIDC) redirect.
+- **Route guard.** `features/authentication/components/demo-route-guard.tsx` sends visitors without a session to `/login` and remembers their destination. It demonstrates the journey only and is not a security boundary.
+- **Hand-off into the app.** After sign-in, the page fades to the app's own background colour, then navigates. The Overview then plays its usual entrance animation.
+
 ## Routing and code splitting
 
 Each feature page is a lazy route module, so every area loads as its own chunk. Unknown routes fall back to a not-found page. Profile and Settings are reachable only from the avatar menu.

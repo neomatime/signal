@@ -1,6 +1,8 @@
 import { lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router';
 import { AppShell } from '@/components/layout/app-shell';
+import { PublicLayout } from '@/components/layout/public-layout';
+import { DemoRouteGuard } from '@/features/authentication/components/demo-route-guard';
 import { RouteError } from './route-error';
 
 // Route-level code splitting: every page is lazily loaded.
@@ -22,17 +24,31 @@ const IntegrationsPage = lazy(() => import('@/features/integrations/pages/integr
 const IntegrationDetailPage = lazy(() => import('@/features/integrations/pages/integration-detail-page'));
 const SettingsPage = lazy(() => import('@/features/settings/pages/settings-page'));
 const ProfilePage = lazy(() => import('@/features/profile/pages/profile-page'));
-const SignInPage = lazy(() => import('@/features/auth/sign-in-page'));
+const LandingPage = lazy(() => import('@/features/landing/pages/landing-page'));
+const LoginPage = lazy(() => import('@/features/authentication/pages/login-page'));
 const NotFoundPage = lazy(() => import('./not-found-page'));
 
 export const router = createBrowserRouter([
-  { path: '/sign-in', element: <SignInPage />, errorElement: <RouteError /> },
+  // Public pages share one layout so their backgrounds crossfade between routes.
   {
-    path: '/',
-    element: <AppShell />,
+    element: <PublicLayout />,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <Navigate to="/overview" replace /> },
+      { path: '/', element: <LandingPage /> },
+      { path: '/login', element: <LoginPage /> },
+    ],
+  },
+  { path: '/sign-in', element: <Navigate to="/login" replace /> },
+  // Authenticated app. The guard demonstrates the journey only; it is not a security boundary.
+  {
+    path: '/',
+    element: (
+      <DemoRouteGuard>
+        <AppShell />
+      </DemoRouteGuard>
+    ),
+    errorElement: <RouteError />,
+    children: [
       { path: 'overview', element: <OverviewPage /> },
       { path: 'content-studio', element: <ContentStudioPage /> },
       { path: 'content-studio/new', element: <ContentEditorPage /> },

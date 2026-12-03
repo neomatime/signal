@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { useDemoSession } from './support';
+
+test.beforeEach(async ({ page }) => useDemoSession(page));
 
 test('primary navigation order and account menu', async ({ page }) => {
   await page.goto('/overview');

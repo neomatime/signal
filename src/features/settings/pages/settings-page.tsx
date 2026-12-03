@@ -325,7 +325,7 @@ export default function SettingsPage() {
         onConfirm={async () => {
           try {
             await workspaceService.deleteLocalWorkspace();
-            navigate('/sign-in', { replace: true });
+            navigate('/login', { replace: true });
           } catch (e) {
             toast.error(e instanceof Error ? e.message : 'Could not delete.');
           }

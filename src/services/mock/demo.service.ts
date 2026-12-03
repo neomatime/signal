@@ -3,6 +3,7 @@ import { clearMedia } from '@/lib/storage/media-db';
 import { clearPersistedData } from '@/lib/storage/persist';
 import { useAgentStore } from '@/stores/agent-store';
 import { useAnalyticsStore } from '@/stores/analytics-store';
+import { useAuthenticationStore } from '@/stores/authentication-store';
 import { useCalendarStore } from '@/stores/calendar-store';
 import { useCampaignStore } from '@/stores/campaign-store';
 import { useContentStore } from '@/stores/content-store';
@@ -13,11 +14,14 @@ import { useWorkspaceStore } from '@/stores/workspace-store';
 
 /** Restore every store to fresh demonstration data. Affects only this browser. */
 export async function resetDemoData(opts: { signedIn?: boolean } = {}) {
+  const session = useAuthenticationStore.getState().session;
   clearPersistedData();
   await clearMedia().catch(() => undefined);
   const d = buildDemoData(new Date());
   useWorkspaceStore.setState({ workspace: d.workspace, team: d.team });
-  useUserStore.setState({ user: d.user, preferences: d.preferences, sessions: d.sessions, signedIn: opts.signedIn ?? true, previewRole: null });
+  useUserStore.setState({ user: d.user, preferences: d.preferences, sessions: d.sessions, previewRole: null });
+  // Keep the current demo session unless the caller signs out (e.g. deleting the local workspace).
+  useAuthenticationStore.setState({ session: opts.signedIn === false ? null : session });
   useContentStore.setState({ contents: d.contents, templates: d.templates, assets: d.assets });
   useCalendarStore.setState({ schedules: d.schedules });
   useCampaignStore.setState({ campaigns: d.campaigns });

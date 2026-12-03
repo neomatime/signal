@@ -22,7 +22,20 @@ npm run dev          # http://localhost:5173
 
 Requires Node 20+.
 
+## User journey
+
+`/` landing page → **Get Started** → `/login` (simulated sign-in) → `/overview`.
+
+Signing out from the avatar menu returns to `/login`. The app routes are wrapped in a demonstration route guard, which is UX only and **not** security.
+
+The demo sign-in accepts any email address with a password of 8 or more characters. The password is never stored. **Sign in with Microsoft** is simulated and does not contact Microsoft.
+
 ## What's inside
+
+- **Landing page** (`/`) and **sign-in** (`/login`): a dark navy public identity built on the supplied background artwork.
+  - Animated navigation dropdowns with short informational previews.
+  - A simulated demo request form.
+  - The two backgrounds crossfade when moving between the pages.
 
 - **Overview**: KPIs, cumulative reach, channel performance, upcoming content and recent activity.
 - **Content Studio**: an AI composer, a content library with search, filters, sorting and pagination, an editor with an approval workflow, a brand library and templates.

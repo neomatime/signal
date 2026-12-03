@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { useDemoSession } from './support';
+
+test.beforeEach(async ({ page }) => useDemoSession(page));
 
 test('agent settings recommend Controlled mode and lock mandatory categories', async ({ page }) => {
   await page.goto('/ai-agent/settings');

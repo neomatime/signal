@@ -22,4 +22,4 @@ export class ServiceError extends Error {
 }
 
 /** Simulated network latency for operations that would hit an external service. */
-export const LATENCY = { publish: 650, ai: 550, connect: 900, test: 600, report: 500 };
+export const LATENCY = { auth: 700, publish: 650, ai: 550, connect: 900, test: 600, report: 500 };

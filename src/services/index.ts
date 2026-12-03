@@ -11,6 +11,7 @@ export { integrationService } from './mock/mock-integration.service';
 export { analyticsService } from './mock/mock-analytics.service';
 export { resetDemoData } from './mock/demo.service';
 export { workspaceService } from './mock/mock-workspace.service';
+export { authService, DEMO_MIN_PASSWORD_LENGTH } from './mock/mock-auth.service';
 export { ServiceError } from './mock/context';
 export type { ContentInput } from './contracts/content-service';
 export type { CampaignInput } from './contracts/campaign-service';

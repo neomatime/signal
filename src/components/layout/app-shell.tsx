@@ -1,10 +1,9 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Suspense, useEffect, useRef } from 'react';
-import { Navigate, ScrollRestoration, useLocation, useOutlet } from 'react-router';
+import { ScrollRestoration, useLocation, useOutlet } from 'react-router';
 import { SearchDialog } from '@/components/shared/search-dialog';
 import { pageVariants } from '@/config/motion.config';
 import { schedulingService } from '@/services';
-import { useUserStore } from '@/stores/user-store';
 import { PageFallback } from './page-fallback';
 import { TopNavigation } from './top-navigation';
 
@@ -12,9 +11,12 @@ import { TopNavigation } from './top-navigation';
 export function AppShell() {
   const location = useLocation();
   const outlet = useOutlet();
-  const signedIn = useUserStore((s) => s.signedIn);
   const mainRef = useRef<HTMLElement>(null);
   const first = useRef(true);
+
+  useEffect(() => {
+    document.title = 'SIGNAL. — Make your presence felt.';
+  }, []);
 
   // Simulated scheduler: publish due posts while the app is open (no real background execution).
   useEffect(() => {
@@ -32,8 +34,6 @@ export function AppShell() {
     const t = window.setTimeout(() => mainRef.current?.querySelector<HTMLElement>('[data-page-heading]')?.focus({ preventScroll: true }), 320);
     return () => window.clearTimeout(t);
   }, [location.pathname]);
-
-  if (!signedIn) return <Navigate to="/sign-in" replace state={{ from: location.pathname }} />;
 
   return (
     <div className="min-h-dvh bg-bg">

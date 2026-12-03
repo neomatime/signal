@@ -1,0 +1,78 @@
+/*
+ * Public-facing pages (landing, sign-in): the darker, cinematic expression of SIGNAL.
+ * The authenticated app keeps its warm ivory identity — nothing here applies outside .public-surface.
+ */
+:root {
+  /* Sampled from the supplied background artwork. */
+  --public-navy: #0d1532;
+  --public-navy-deep: #0a0e2b;
+  --public-line: rgba(255, 255, 255, 0.16);
+  --public-line-strong: rgba(255, 255, 255, 0.34);
+  --public-text: #ffffff;
+  --public-text-muted: rgba(247, 245, 240, 0.78);
+  --public-text-subtle: rgba(247, 245, 240, 0.58);
+  --public-error: #ff9a85; /* vermilion tint with AA contrast on navy */
+}
+
+.public-surface {
+  background-color: var(--public-navy);
+  color: var(--public-text);
+}
+.public-surface ::selection {
+  background: var(--signal-vermilion);
+  color: #fff;
+}
+
+/* Background artwork: always cover, never stretch. */
+.public-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Uppercase, generously tracked labels used across the public pages. */
+.public-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+}
+
+/* Integrated, transparent form fields. */
+.public-field {
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid var(--public-line-strong);
+  transition: border-color var(--dur-hover, 130ms) ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.public-field:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.public-field:focus-within {
+  border-color: var(--signal-vermilion);
+  box-shadow: 0 0 0 3px rgba(240, 90, 64, 0.22);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.public-field[data-invalid='true'] {
+  border-color: var(--public-error);
+}
+.public-field input::placeholder {
+  color: var(--public-text-muted);
+}
+.public-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  transition: background-color 9999s ease-out 0s;
+}
+
+/* Public focus ring (keyboard). */
+.public-surface :focus-visible {
+  outline: 2px solid var(--signal-vermilion);
+  outline-offset: 3px;
+}
+/* The field container shows focus; don't double up with an inner outline. */
+.public-surface .public-field input:focus-visible {
+  outline: none;
+}

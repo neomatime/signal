@@ -1,4 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { useDemoSession } from './support';
+
+test.beforeEach(async ({ page }) => useDemoSession(page));
 
 test('campaign form validates dates and creates a campaign', async ({ page }) => {
   await page.goto('/campaigns/new');

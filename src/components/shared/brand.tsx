@@ -10,10 +10,22 @@ export function Wordmark({ className, variant }: { className?: string; variant?:
   return <img src={v === 'white' ? BRAND_ASSETS.wordmarkWhite : BRAND_ASSETS.wordmarkBlack} alt="SIGNAL" className={cn('h-5 w-auto select-none', className)} draggable={false} />;
 }
 
-export function BrandIcon({ className, variant }: { className?: string; variant?: 'black' | 'white' }) {
+export function BrandIcon({ className, variant, style }: { className?: string; variant?: 'black' | 'white'; style?: React.CSSProperties }) {
   const theme = useResolvedTheme();
   const v = variant ?? (theme === 'dark' ? 'white' : 'black');
-  return <img src={v === 'white' ? BRAND_ASSETS.iconWhite : BRAND_ASSETS.iconBlack} alt="" aria-hidden className={cn('h-6 w-auto select-none', className)} draggable={false} />;
+  return <img src={v === 'white' ? BRAND_ASSETS.iconWhite : BRAND_ASSETS.iconBlack} alt="" aria-hidden className={cn('h-6 w-auto select-none', className)} style={style} draggable={false} />;
+}
+
+/**
+ * The icon artwork has transparent padding (the glyph fills ~68% of the file's height).
+ * This sizes the *visible glyph* to `size` without altering the supplied file.
+ */
+export function BrandIconGlyph({ size, variant, className }: { size: string; variant?: 'black' | 'white'; className?: string }) {
+  return (
+    <span className={cn('relative inline-flex items-center justify-center', className)} style={{ height: size, width: `calc(${size} * 0.82)` }} aria-hidden>
+      <BrandIcon variant={variant} className="absolute left-1/2 top-1/2 max-w-none -translate-x-1/2 -translate-y-[49%]" style={{ height: `calc(${size} * 1.466)` }} />
+    </span>
+  );
 }
 
 /** Four-point SIGNAL AI spark used beside "SIGNAL AI" labels in the approved designs. */

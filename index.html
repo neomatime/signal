@@ -11,6 +11,10 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48x48.png" />
     <link rel="apple-touch-icon" href="/icons/favicon-512x512.png" />
     <title>SIGNAL. — Make your presence felt.</title>
+    <script>
+      // Paint public pages navy before the app loads, so there is no pale flash.
+      if (location.pathname === '/' || location.pathname === '/login') document.documentElement.style.backgroundColor = '#0D1532';
+    </script>
   </head>
   <body>
     <div id="root"></div>
