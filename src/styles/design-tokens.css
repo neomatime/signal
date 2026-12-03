@@ -1,0 +1,86 @@
+/*
+ * SIGNAL design tokens — "Signal Frequency" palette.
+ * Raw brand colours are fixed; semantic tokens switch per theme.
+ */
+:root {
+  /* Brand palette */
+  --signal-vermilion: #f05a40;
+  --signal-carbon: #17191f;
+  --signal-ivory: #f7f5f0;
+  --signal-white: #ffffff;
+  --signal-clay: #f2d8cf;
+  --signal-graphite: #686b73;
+  --signal-deep-vermilion: #b93824;
+
+  /* Semantic states */
+  --signal-success: #2f7d4f;
+  --signal-success-soft: #e3f1e7;
+  --signal-warning: #9a6412;
+  --signal-warning-soft: #f8ecd6;
+  --signal-info: #3f5f8f;
+  --signal-info-soft: #e3eaf4;
+  --signal-error: #b42318;
+  --signal-error-soft: #fbe4e0;
+
+  /* Light theme (primary reference) */
+  --bg: #f7f5f0;
+  --surface: #fdfcfa;
+  --surface-raised: #ffffff;
+  --surface-muted: #f1eee8;
+  --surface-accent: #fbeee9;
+  --border: #e7e2da;
+  --border-strong: #d6d0c6;
+  --fg: #17191f;
+  --fg-muted: #686b73;
+  --fg-subtle: #8d9097;
+  --accent: #f05a40;
+  --accent-strong: #b93824;
+  --accent-soft: #fbe3dc;
+  --on-accent: #ffffff;
+  --ring: #f05a40;
+  --chart-fill-start: rgba(240, 90, 64, 0.28);
+  --chart-fill-end: rgba(240, 90, 64, 0);
+  --shadow-soft: 0 1px 2px rgba(23, 25, 31, 0.04), 0 8px 24px -12px rgba(23, 25, 31, 0.12);
+  --shadow-pop: 0 2px 6px rgba(23, 25, 31, 0.06), 0 18px 48px -18px rgba(23, 25, 31, 0.28);
+  --backdrop: rgba(23, 25, 31, 0.28);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --page-gutter: clamp(16px, 4vw, 72px);
+  --nav-height: 76px;
+
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #121318;
+  --surface: #17191f;
+  --surface-raised: #1d1f26;
+  --surface-muted: #22252d;
+  --surface-accent: #2a1f1c;
+  --border: #2b2e36;
+  --border-strong: #3a3d46;
+  --fg: #f3f1ec;
+  --fg-muted: #a6a8ae;
+  --fg-subtle: #7c7f87;
+  --accent: #f05a40;
+  --accent-strong: #ff8a73;
+  --accent-soft: #3a2420;
+  --on-accent: #ffffff;
+  --chart-fill-start: rgba(240, 90, 64, 0.32);
+  --chart-fill-end: rgba(240, 90, 64, 0);
+  --signal-success: #6cc28f;
+  --signal-success-soft: #1d3326;
+  --signal-warning: #e0b25c;
+  --signal-warning-soft: #3a2f1a;
+  --signal-info: #8eaedb;
+  --signal-info-soft: #1f2a3b;
+  --signal-error: #f08878;
+  --signal-error-soft: #3b1f1b;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.4), 0 18px 48px -18px rgba(0, 0, 0, 0.7);
+  --backdrop: rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}

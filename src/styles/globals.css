@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/figtree';
+@import './design-tokens.css';
+@import './typography.css';
+@import './animations.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-vermilion: var(--signal-vermilion);
+  --color-carbon: var(--signal-carbon);
+  --color-ivory: var(--signal-ivory);
+  --color-clay: var(--signal-clay);
+  --color-graphite: var(--signal-graphite);
+  --color-deep-vermilion: var(--signal-deep-vermilion);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-accent: var(--surface-accent);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+
+  --color-success: var(--signal-success);
+  --color-success-soft: var(--signal-success-soft);
+  --color-warning: var(--signal-warning);
+  --color-warning-soft: var(--signal-warning-soft);
+  --color-info: var(--signal-info);
+  --color-info-soft: var(--signal-info-soft);
+  --color-danger: var(--signal-error);
+  --color-danger-soft: var(--signal-error-soft);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-pop: var(--shadow-pop);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--signal-clay); color: var(--signal-carbon); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 3px; }
+  button, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  img { max-width: 100%; }
+  input, textarea, select { font: inherit; }
+  /* Recharts focus outline */
+  .recharts-wrapper svg:focus, .recharts-surface:focus { outline: none; }
+}
+
+@layer components {
+  .page-gutter { padding-inline: var(--page-gutter); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .interactive-card {
+    transition: border-color var(--dur-hover) var(--ease-standard), background-color var(--dur-hover) var(--ease-standard), box-shadow var(--dur-small) var(--ease-standard);
+  }
+  .interactive-card:hover { border-color: var(--border-strong); background: var(--surface-raised); box-shadow: var(--shadow-soft); }
+  .divider-x > * + * { border-left: 1px solid var(--border); }
+  .sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+}
