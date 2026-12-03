@@ -29,7 +29,7 @@ Semantic tokens (`--bg`, `--surface`, `--fg`, `--fg-muted`, `--accent`, `--borde
 - **Identity.** A darker, cinematic expression of the brand:
   - Midnight Navy (`--public-navy: #0D1532`, sampled from the supplied artwork)
   - white type, the same Vermilion accent, and thin headings
-- **Backgrounds.** The supplied images are used as-is with `object-fit: cover`. They are never stretched, recoloured or recreated.
+- **Backgrounds.** The supplied images are used as-is with `object-fit: cover`. They are never stretched, recoloured or recreated. They ship as lossless WebP (pixel-identical to the supplied PNGs, about 45% smaller); lossy WebP was rejected because it smooths away the fine grid texture.
   - Below `lg`, the landing artwork moves into the page flow (cropped, aspect preserved) so it never sits behind text.
 - **Fields.** Transparent fields with a hairline border and a vermilion focus ring. Labels are visually hidden but always present for screen readers.
 - **Logo.** The white icon and wordmark are used unchanged. `BrandIconGlyph` sizes the icon by its visible glyph, because the file has transparent padding.

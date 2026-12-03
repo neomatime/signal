@@ -4,8 +4,8 @@ import { useLocation, useOutlet } from 'react-router';
 import { useUiStore } from '@/stores/ui-store';
 
 export const PUBLIC_BACKGROUNDS = {
-  landing: '/images/backgrounds/signal-landing-background.png',
-  login: '/images/backgrounds/signal-login-background.png',
+  landing: '/images/backgrounds/signal-landing-background.webp',
+  login: '/images/backgrounds/signal-login-background.webp',
 } as const;
 
 /**
