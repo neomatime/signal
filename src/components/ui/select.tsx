@@ -30,7 +30,8 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(({ value, onVal
       ref={ref}
       {...aria}
       className={cn(
-        'inline-flex w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-line-strong bg-surface-raised px-3 text-left text-sm text-fg transition-colors duration-[var(--dur-hover)] hover:border-fg/30 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:opacity-60 data-[placeholder]:text-fg-subtle aria-[invalid=true]:border-danger',
+        // min-w-0: let the trigger shrink inside grid/flex cells so long labels truncate instead of overflowing.
+        'inline-flex w-full min-w-0 items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-line-strong bg-surface-raised px-3 text-left text-sm text-fg transition-colors duration-[var(--dur-hover)] hover:border-fg/30 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:opacity-60 data-[placeholder]:text-fg-subtle aria-[invalid=true]:border-danger',
         size === 'sm' ? 'h-8 text-xs' : 'h-10',
         triggerClassName,
         className,

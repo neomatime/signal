@@ -225,13 +225,14 @@ export default function SettingsPage() {
                 {connectedChannels.length === 0 ? (
                   <p className="text-sm text-fg-muted">No publishing channels are connected.</p>
                 ) : (
-                  <ul className="divide-y divide-line">
+                  <ul className="@container divide-y divide-line">
                     {connectedChannels.map((c) => {
                       const p = ws.channelPreferences[c] ?? { audience: 'public', contentType: 'Post' };
                       const setP = (patch: Partial<typeof p>) => set({ channelPreferences: { ...ws.channelPreferences, [c]: { ...p, ...patch } } });
                       return (
-                        <li key={c} className="grid items-center gap-3 py-3 sm:grid-cols-[160px_1fr_1fr]">
-                          <span className="inline-flex items-center gap-3 text-sm text-fg"><ChannelIcon channel={c} className="size-5" />{CHANNELS[c].label}</span>
+                        <li key={c} className="grid items-center gap-3 py-3 @sm:grid-cols-2 @2xl:grid-cols-[160px_minmax(0,1fr)_minmax(0,1fr)]">
+                          {/* Sized by the list's own width: the name sits above the selects until the card can fit all three columns. */}
+                          <span className="inline-flex items-center gap-3 text-sm text-fg @sm:col-span-2 @2xl:col-span-1"><ChannelIcon channel={c} className="size-5" />{CHANNELS[c].label}</span>
                           <Select size="sm" aria-label={`${CHANNELS[c].label} default audience`} value={p.audience} onValueChange={(v) => setP({ audience: v as typeof p.audience })} options={[{ value: 'public', label: 'Default audience: Public' }, { value: 'followers', label: 'Default audience: Followers' }, { value: 'connections', label: 'Default audience: Connections' }]} disabled={!editable} />
                           <Select size="sm" aria-label={`${CHANNELS[c].label} content type`} value={p.contentType} onValueChange={(v) => setP({ contentType: v })} options={['Post', 'Image / Post', 'Image / Reel', 'Article', 'Video'].map((t) => ({ value: t, label: `Content type: ${t}` }))} disabled={!editable} />
                         </li>
