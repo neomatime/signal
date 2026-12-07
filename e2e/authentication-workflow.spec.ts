@@ -97,3 +97,10 @@ test('a product page leads to the sign-in and then the matching app area', async
   await page.getByRole('button', { name: /Sign in/i }).first().click();
   await expect(page).toHaveURL(/\/overview$/);
 });
+
+test('the sign-in page has a way back to the landing page', async ({ page }) => {
+  await page.goto('/login');
+  await page.getByRole('link', { name: 'Back to home' }).click();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(page.getByRole('heading', { name: /Create, publish and\s*measure with intelligence/ })).toBeVisible();
+});

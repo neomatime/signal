@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router';
+import { ArrowLeft } from 'lucide-react';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useSeo } from '@/features/marketing/lib/use-seo';
 import { useAppTheme } from '@/hooks/use-theme';
 import { useAuthentication } from '../hooks/use-authentication';
@@ -35,6 +36,12 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center px-5 py-[clamp(2rem,6vh,4rem)]">
+      <motion.div animate={{ opacity: leaving ? 0 : 1 }} transition={{ duration: 0.3 }} className="absolute left-[clamp(20px,4vw,56px)] top-[clamp(16px,3.5vh,40px)] z-10">
+        <Link to="/" className="group inline-flex min-h-11 items-center gap-2.5 rounded-[var(--radius-sm)] pr-2 text-[0.95rem] text-white/80 transition-colors duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          <ArrowLeft className="size-[18px] transition-transform duration-300 group-hover:-translate-x-1" strokeWidth={1.5} aria-hidden />
+          Back to home
+        </Link>
+      </motion.div>
       <motion.main id="main" animate={leaving ? { opacity: 0, y: -12, scale: 0.99 } : { opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.3, ease: [0.4, 0, 1, 1] }} className="flex w-full max-w-[620px] flex-col items-center">
         <AuthenticationHeader />
         <LoginForm locked={leaving} onAuthenticated={() => setLeaving(true)} />
