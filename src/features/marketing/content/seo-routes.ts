@@ -14,7 +14,7 @@ export interface SeoEntry {
   noindex?: boolean;
 }
 
-const t = (s: string) => (s.includes('SIGNAL') ? s : `${s} — SIGNAL.`);
+const t = (s: string) => `${s} — SIGNAL.`;
 
 /** Every public, indexable route. The build uses this for per-page HTML metadata and the sitemap. */
 export const PUBLIC_SEO: SeoEntry[] = [

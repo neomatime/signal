@@ -27,6 +27,20 @@ export interface Release {
  */
 export const RELEASES: Release[] = [
   {
+    slug: 'public-website',
+    date: '2026-12-07',
+    build: '3d82612',
+    category: 'new-feature',
+    title: 'The SIGNAL public website',
+    summary: 'Fifteen product, solution and resource pages, with working search, guides and release notes.',
+    details: [
+      'Product and Solutions pages, product guides with search, an FAQ with an accordion, and these release notes.',
+      'Navigation menus now open real pages, and every call to action reaches the sign-in or the demo request.',
+      'Previews on the site are real captures of the prototype. Integrations are labelled as simulated, and no pricing is published.',
+    ],
+    image: 'overview',
+  },
+  {
     slug: 'settings-channel-layout-fix',
     date: '2026-12-04',
     build: '0fe28fc',
