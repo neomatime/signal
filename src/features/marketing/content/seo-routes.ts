@@ -21,6 +21,7 @@ export const PUBLIC_SEO: SeoEntry[] = [
   { path: '/', ...SEO_HOME },
   ...PRODUCTS.map((p) => ({ path: p.path, title: p.seoTitle, description: p.seoDescription })),
   ...SOLUTIONS.map((s) => ({ path: s.path, title: s.seoTitle, description: s.seoDescription })),
+  { path: '/pricing', title: 'Pricing — SIGNAL.', description: 'Simple pricing for modern marketing teams, in South African rand: Starter, Growth, Scale and Enterprise.' },
   { path: '/resources/getting-started', title: 'Getting Started — SIGNAL.', description: 'Your first steps in SIGNAL: set up the workspace, create content, run a campaign and read the results.' },
   { path: '/resources/product-guides', title: 'Product Guides — SIGNAL.', description: 'Step-by-step guides for every area of SIGNAL. Search by keyword or browse by category.' },
   { path: '/resources/faq', title: 'Frequently Asked Questions — SIGNAL.', description: 'Answers about getting started, content creation, publishing, analytics, billing and security.' },

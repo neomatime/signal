@@ -6,7 +6,7 @@ import { PublicButton } from '@/features/landing/components/public-button';
 import { BrandIconGlyph, Wordmark } from '@/components/shared/brand';
 import { cn } from '@/lib/utils';
 import { ICONS } from '../content/icons';
-import { NAV_MENUS, activeMenuId, type NavMenu } from '../content/navigation';
+import { NAV_MENUS, PRICING_LINK, activeMenuId, type NavMenu } from '../content/navigation';
 import { usePublicActions } from './public-shell';
 
 export type NavTone = 'dark' | 'light';
@@ -65,7 +65,7 @@ export function PublicLogo({ tone, className }: { tone: NavTone; className?: str
 
 export function MarketingNavbar({ tone }: { tone: NavTone }) {
   const t = T[tone];
-  const { openDemo, openPricing, getStarted } = usePublicActions();
+  const { openDemo, getStarted } = usePublicActions();
   const { pathname } = useLocation();
   const [openMenu, setOpenMenu] = useState<NavMenu['id'] | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -93,9 +93,10 @@ export function MarketingNavbar({ tone }: { tone: NavTone }) {
               </li>
             ))}
             <li>
-              <button type="button" onClick={openPricing} className={cn('h-10 px-1 text-[15px] transition-colors duration-200', t.trigger)}>
-                Pricing
-              </button>
+              <Link to={PRICING_LINK.to} aria-current={pathname === PRICING_LINK.to ? 'page' : undefined} className={cn('relative inline-flex h-10 items-center px-1 text-[15px] transition-colors duration-200', pathname === PRICING_LINK.to ? t.triggerOpen : t.trigger)}>
+                {PRICING_LINK.label}
+                {pathname === PRICING_LINK.to && <span className="absolute inset-x-1 -bottom-[1px] h-[2px] bg-vermilion" aria-hidden data-active-indicator />}
+              </Link>
             </li>
           </ul>
         </nav>
@@ -159,7 +160,7 @@ function NavDropdown({ menu, tone, open, current, onOpenChange, pathname }: { me
   const cancelClose = () => closeTimer.current && window.clearTimeout(closeTimer.current);
   const scheduleClose = () => {
     cancelClose();
-    closeTimer.current = window.setTimeout(() => onOpenChange(false), 140);
+    closeTimer.current = window.setTimeout(() => onOpenChange(false), 220);
   };
   const items = () => Array.from(wrapRef.current?.querySelectorAll<HTMLAnchorElement>('[data-nav-item]') ?? []);
 
@@ -221,7 +222,7 @@ function NavDropdown({ menu, tone, open, current, onOpenChange, pathname }: { me
         className={cn('relative inline-flex h-10 items-center gap-2 rounded-[var(--radius-sm)] px-1 text-[15px] transition-colors duration-200', open || current ? t.triggerOpen : t.trigger)}
       >
         {menu.label}
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.22, ease: [0.2, 0, 0, 1] }} className="flex">
+        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="flex">
           <ChevronDown className="size-4 opacity-80" strokeWidth={1.75} />
         </motion.span>
         {current && <span className="absolute inset-x-1 -bottom-[1px] h-[2px] bg-vermilion" aria-hidden data-active-indicator />}
@@ -232,8 +233,8 @@ function NavDropdown({ menu, tone, open, current, onOpenChange, pathname }: { me
           <motion.div
             id={panelId}
             initial={{ opacity: 0, y: -6, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] } }}
-            exit={{ opacity: 0, y: -4, transition: { duration: 0.14, ease: [0.4, 0, 1, 1] } }}
+            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } }}
+            exit={{ opacity: 0, y: -4, transition: { duration: 0.22, ease: [0.4, 0, 1, 1] } }}
             style={{ transformOrigin: 'top left' }}
             className={cn('absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 rounded-[10px] border p-2', t.panel, wide ? 'w-[36rem]' : 'w-[21rem]')}
           >
@@ -253,7 +254,7 @@ function NavDropdown({ menu, tone, open, current, onOpenChange, pathname }: { me
                       className={cn('group/item flex w-full items-start gap-3 rounded-[8px] px-3 py-2.5 text-left transition-colors duration-150', t.item, here && t.itemActive)}
                     >
                       {Icon && (
-                        <span className={cn('mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[6px] border transition-colors', t.iconBox)}>
+                        <span className={cn('mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-[6px] border transition-colors duration-300', t.iconBox)}>
                           <Icon className="size-4" strokeWidth={1.5} />
                         </span>
                       )}
@@ -275,7 +276,7 @@ function NavDropdown({ menu, tone, open, current, onOpenChange, pathname }: { me
 
 function MobileNavigation({ tone, open, onClose, pathname }: { tone: NavTone; open: boolean; onClose: () => void; pathname: string }) {
   const t = T[tone];
-  const { openDemo, openPricing, getStarted } = usePublicActions();
+  const { openDemo, getStarted } = usePublicActions();
   const [section, setSection] = useState<string | null>(null);
 
   useEffect(() => {
@@ -301,8 +302,8 @@ function MobileNavigation({ tone, open, onClose, pathname }: { tone: NavTone; op
           id="public-mobile-nav"
           aria-label="Mobile"
           initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0, transition: { duration: 0.26, ease: [0.16, 1, 0.3, 1] } }}
-          exit={{ opacity: 0, y: -6, transition: { duration: 0.16 } }}
+          animate={{ opacity: 1, y: 0, transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, y: -6, transition: { duration: 0.24 } }}
           className={cn('absolute inset-x-0 top-full z-50 h-[calc(100dvh-84px)] overflow-y-auto border-y px-[clamp(20px,5.5vw,108px)] pb-8 pt-2 sm:h-[calc(100dvh-100px)] lg:hidden', t.mobile.split(' ').slice(0, 2).join(' '))}
         >
           <ul className={cn('divide-y', t.mobile.split(' ').slice(2).join(' '))}>
@@ -319,7 +320,7 @@ function MobileNavigation({ tone, open, onClose, pathname }: { tone: NavTone; op
                   </button>
                   <AnimatePresence initial={false}>
                     {expanded && (
-                      <motion.ul id={sid} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }} className="overflow-hidden">
+                      <motion.ul id={sid} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
                         {m.items.map((item) => (
                           <li key={item.id}>
                             <NavLink to={item.to} onClick={onClose} aria-current={pathname === item.to ? 'page' : undefined} className="block min-h-11 py-2.5 pl-1">
@@ -336,9 +337,9 @@ function MobileNavigation({ tone, open, onClose, pathname }: { tone: NavTone; op
               );
             })}
             <li>
-              <button type="button" onClick={run(openPricing)} className={cn('min-h-12 w-full py-4 text-left text-lg font-light', t.mobileText)}>
-                Pricing
-              </button>
+              <NavLink to={PRICING_LINK.to} onClick={onClose} aria-current={pathname === PRICING_LINK.to ? 'page' : undefined} className={cn('flex min-h-12 w-full items-center py-4 text-lg font-light', t.mobileText, pathname === PRICING_LINK.to && 'text-vermilion')}>
+                {PRICING_LINK.label}
+              </NavLink>
             </li>
           </ul>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">

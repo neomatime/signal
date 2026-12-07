@@ -23,7 +23,7 @@ export default function WhatsNewPage() {
       <PageIntro trail={[{ label: 'Resources' }, { label: 'What’s New' }]} eyebrow="What’s new" title="Recent updates to SIGNAL." lede="Each entry comes from the product’s build history and is identified by its build number. SIGNAL has no formal version numbers yet.">
         <div role="group" aria-label="Filter by type" className="mt-8 flex flex-wrap gap-2">
           {(['all', 'new-feature', 'improvement', 'fix'] as const).map((c) => (
-            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn('min-h-10 rounded-full border px-4 text-sm transition-colors', cat === c ? 'border-carbon bg-carbon text-white' : 'border-line-strong text-fg hover:border-carbon')}>
+            <button key={c} type="button" aria-pressed={cat === c} onClick={() => setCat(c)} className={cn('min-h-10 rounded-full border px-4 text-sm transition-colors duration-300', cat === c ? 'border-carbon bg-carbon text-white' : 'border-line-strong text-fg hover:border-carbon')}>
               {c === 'all' ? 'All' : RELEASE_CATEGORIES[c].label}
             </button>
           ))}

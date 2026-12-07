@@ -19,7 +19,7 @@ export const PublicButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<H
       <Comp
         ref={ref}
         className={cn(
-          'relative inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-[var(--radius-sm)] font-medium transition-[background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0',
+          'relative inline-flex select-none items-center justify-center gap-2.5 whitespace-nowrap rounded-[var(--radius-sm)] font-medium transition-[background-color,border-color,box-shadow,transform,opacity] duration-300 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0',
           VARIANTS[variant],
           className,
         )}

@@ -31,7 +31,7 @@ export default function GettingStartedPage() {
         <h2 id="quick-title" className="mk-display mk-h2">Quick start</h2>
         <ol className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {quick.map((g, i) => (
-            <Reveal as="li" key={g.slug} delay={i * 0.07} className="border-t border-line pt-5">
+            <Reveal as="li" key={g.slug} delay={i * 0.12} className="border-t border-line pt-5">
               <span className="text-sm font-medium tracking-[0.2em] text-accent" aria-hidden>0{i + 1}</span>
               <h3 className="mt-3 text-xl font-normal text-fg">{g.shortTitle}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{g.summary}</p>
@@ -48,7 +48,7 @@ export default function GettingStartedPage() {
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {start.map((g) => (
               <li key={g.slug}>
-                <Link to={`/resources/guides/${g.slug}`} className="group flex h-full flex-col rounded-[var(--radius-md)] border border-line bg-surface-raised p-6 transition-shadow hover:shadow-soft">
+                <Link to={`/resources/guides/${g.slug}`} className="group flex h-full flex-col rounded-[var(--radius-md)] border border-line bg-surface-raised p-6 transition-shadow duration-300 hover:shadow-soft">
                   <IconTile icon={categoryById(g.category).icon} />
                   <h3 className="mt-4 text-lg font-normal text-fg">{g.title}</h3>
                   <p className="mt-2 flex-1 leading-relaxed text-fg-muted">{g.summary}</p>

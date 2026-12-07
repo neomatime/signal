@@ -1,8 +1,7 @@
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { motion, useInView, useScroll, useTransform } from 'motion/react';
+import { motion, useInView, useScroll, useSpring, useTransform } from 'motion/react';
 import { useRef, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { EASE } from '@/config/motion.config';
 import { cn } from '@/lib/utils';
 import { useMotionReduced } from '../lib/use-reduced-motion';
 import { DEFAULT_PREVIEW_CAPTION, PREVIEWS, type PreviewKey } from '../content/previews';
@@ -11,11 +10,14 @@ import type { IconKey } from '../content/navigation';
 
 export type RevealFrom = 'up' | 'left' | 'right' | 'scale' | 'fade';
 
+/** Soft ease-out: starts briskly, settles slowly. Used for every website entrance. */
+export const SMOOTH = [0.22, 1, 0.36, 1] as const;
+
 const OFFSETS: Record<RevealFrom, { x?: number; y?: number; scale?: number }> = {
-  up: { y: 22 },
-  left: { x: -72 },
-  right: { x: 72 },
-  scale: { scale: 0.93, y: 14 },
+  up: { y: 28 },
+  left: { x: -96 },
+  right: { x: 96 },
+  scale: { scale: 0.92, y: 18 },
   fade: {},
 };
 
@@ -31,7 +33,7 @@ export function Reveal({ children, delay = 0, className, as = 'div', from = 'up'
       ref={ref as never}
       initial={{ opacity: 0, ...o }}
       animate={inView ? { opacity: 1, x: 0, y: 0, scale: 1 } : { opacity: 0, ...o }}
-      transition={{ duration: reduced ? 0.01 : 0.75, ease: EASE.entrance, delay: reduced ? 0 : delay }}
+      transition={{ duration: reduced ? 0.01 : 1.15, ease: SMOOTH, delay: reduced ? 0 : delay }}
       className={className}
     >
       {children}
@@ -46,12 +48,14 @@ export function Reveal({ children, delay = 0, className, as = 'div', from = 'up'
 export function Swoop({ children, side = 'left', className, tilt = true }: { children: ReactNode; side?: 'left' | 'right'; className?: string; tilt?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useMotionReduced();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  // A spring on the scroll position makes the motion glide instead of tracking every wheel tick.
+  const scrollYProgress = useSpring(raw, { stiffness: 70, damping: 24, mass: 0.7 });
   const dir = side === 'left' ? -1 : 1;
-  const x = useTransform(scrollYProgress, [0, 0.32, 0.68, 1], [dir * 190, 0, 0, dir * -90]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.75, 1], [0, 1, 1, 0.15]);
-  const rotate = useTransform(scrollYProgress, [0, 0.32, 0.68, 1], tilt ? [dir * 4, 0, 0, dir * -2] : [0, 0, 0, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.32, 0.68, 1], [0.94, 1, 1, 0.97]);
+  const x = useTransform(scrollYProgress, [0, 0.4, 0.66, 1], [dir * 190, 0, 0, dir * -90]);
+  const opacity = useTransform(scrollYProgress, [0, 0.28, 0.75, 1], [0, 1, 1, 0.15]);
+  const rotate = useTransform(scrollYProgress, [0, 0.4, 0.66, 1], tilt ? [dir * 4, 0, 0, dir * -2] : [0, 0, 0, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.4, 0.66, 1], [0.94, 1, 1, 0.97]);
   return (
     <motion.div ref={ref} style={reduced ? undefined : { x, opacity, rotate, scale }} className={cn('will-change-transform', className)}>
       {children}
@@ -63,7 +67,8 @@ export function Swoop({ children, side = 'left', className, tilt = true }: { chi
 export function Parallax({ children, className, range = 40 }: { children: ReactNode; className?: string; range?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduced = useMotionReduced();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const { scrollYProgress: raw } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+  const scrollYProgress = useSpring(raw, { stiffness: 60, damping: 22, mass: 0.7 });
   const y = useTransform(scrollYProgress, [0, 1], [range, -range]);
   return (
     <div ref={ref} className={className}>

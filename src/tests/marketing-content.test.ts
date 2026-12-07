@@ -91,3 +91,14 @@ describe('search', () => {
     expect(hits.length).toBeGreaterThan(0);
   });
 });
+
+describe('pricing', () => {
+  it('is a public route and nav link, and uses the supplied prices', async () => {
+    const { PLANS, annualMonthly, formatRand } = await import('@/features/marketing/content/pricing');
+    expect(ROUTES.has('/pricing')).toBe(true);
+    expect(PLANS.map((p) => p.monthly)).toEqual([1499, 3999, 7999, null]);
+    expect(PLANS.filter((p) => p.popular).map((p) => p.id)).toEqual(['growth']);
+    expect(annualMonthly(3999)).toBe(3399);
+    expect(formatRand(1499)).toBe('R1,499');
+  });
+});

@@ -71,9 +71,8 @@ test('landing navigation menus open pages, and the demo request validates and co
   await expect(page).toHaveURL(/\/solutions\/corporate-communications$/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Every message');
 
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Pricing' }).click();
-  await expect(page.getByText(/Pricing is still being finalised/)).toBeVisible();
-  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Pricing' }).click();
+  await expect(page).toHaveURL(/\/pricing$/);
 
   await page.getByRole('banner').getByRole('button', { name: 'Get a Demo' }).click();
   const demo = page.getByRole('dialog', { name: 'Book a demo' });

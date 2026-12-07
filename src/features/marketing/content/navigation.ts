@@ -73,3 +73,5 @@ export const FOOTER_LEGAL = [
   { label: 'Privacy', to: '/privacy' },
   { label: 'Terms', to: '/terms' },
 ] as const;
+
+export const PRICING_LINK = { label: 'Pricing', to: '/pricing' } as const;

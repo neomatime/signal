@@ -37,7 +37,7 @@ export function PublicLayout() {
           className="public-bg max-lg:hidden"
           initial={false}
           animate={{ opacity: scene === 'landing' ? 1 : 0 }}
-          transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: 0.95, ease: [0.4, 0, 0.2, 1] }}
           fetchPriority={scene === 'landing' ? 'high' : 'low'}
           draggable={false}
         />
@@ -47,13 +47,13 @@ export function PublicLayout() {
           className="public-bg object-[78%_center] lg:object-center"
           initial={false}
           animate={{ opacity: scene === 'login' ? 1 : 0 }}
-          transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: 0.95, ease: [0.4, 0, 0.2, 1] }}
           fetchPriority={scene === 'login' ? 'high' : 'low'}
           draggable={false}
         />
       </div>
       <AnimatePresence mode="wait" initial={false}>
-        <motion.div key={location.pathname} className="min-h-dvh" exit={{ opacity: 0, y: -10, transition: { duration: 0.24, ease: [0.4, 0, 1, 1] } }}>
+        <motion.div key={location.pathname} className="min-h-dvh" exit={{ opacity: 0, y: -10, transition: { duration: 0.36, ease: [0.4, 0, 1, 1] } }}>
           <Suspense fallback={null}>{outlet}</Suspense>
         </motion.div>
       </AnimatePresence>

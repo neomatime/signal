@@ -26,7 +26,7 @@ export function MarketingFooter() {
               <ul className="mt-4 space-y-2.5">
                 {m.items.map((i) => (
                   <li key={i.id}>
-                    <Link to={i.to} className="text-[0.95rem] text-fg-muted transition-colors hover:text-fg">{i.label}</Link>
+                    <Link to={i.to} className="text-[0.95rem] text-fg-muted transition-colors duration-300 hover:text-fg">{i.label}</Link>
                   </li>
                 ))}
               </ul>

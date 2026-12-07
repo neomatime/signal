@@ -11,8 +11,3 @@ export const SITE = {
 } as const;
 
 export const absoluteUrl = (path: string) => `${SITE.url}${path === '/' ? '' : path}`;
-
-export const PRICING_NOTICE = {
-  title: 'Pricing',
-  body: 'Pricing is still being finalised. Book a demo and we’ll walk you through SIGNAL for your team.',
-};

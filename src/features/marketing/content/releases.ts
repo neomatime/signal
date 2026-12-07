@@ -36,7 +36,7 @@ export const RELEASES: Release[] = [
     details: [
       'Product and Solutions pages, product guides with search, an FAQ with an accordion, and these release notes.',
       'Navigation menus now open real pages, and every call to action reaches the sign-in or the demo request.',
-      'Previews on the site are real captures of the prototype. Integrations are labelled as simulated, and no pricing is published.',
+      'Previews on the site are real captures of the prototype. Integrations are labelled as simulated.',
     ],
     image: 'overview',
   },

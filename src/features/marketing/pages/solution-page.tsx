@@ -39,7 +39,7 @@ export default function SolutionPage({ slug }: { slug: string }) {
             <PublicButton variant="outline-ink" onClick={openDemo} className="h-14 px-8 text-base">Book a Demo</PublicButton>
           </div>
         </div>
-        <Reveal delay={0.1} from="right">
+        <Reveal delay={0.18} from="right">
           <PreviewImage id={s.heroImage} priority caption crop="aspect-[16/10]" sizes="(min-width:1024px) 58vw, 100vw" />
         </Reveal>
       </section>
@@ -52,7 +52,7 @@ export default function SolutionPage({ slug }: { slug: string }) {
             <PreviewImage id={s.editorial.image} sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
         </Swoop>
-        <Reveal delay={0.08} from={flip ? 'left' : 'right'} className={flip ? 'order-1' : 'order-1 lg:order-2'}>
+        <Reveal delay={0.14} from={flip ? 'left' : 'right'} className={flip ? 'order-1' : 'order-1 lg:order-2'}>
           <Eyebrow>Built for your workflow</Eyebrow>
           <h2 id="editorial-title" className="mk-display mk-h2 mt-6">{s.editorial.headline}</h2>
           <p className="mk-lede mt-5">{s.editorial.body}</p>

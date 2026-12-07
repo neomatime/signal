@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { Suspense, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { useUiStore } from '@/stores/ui-store';
@@ -23,10 +24,13 @@ export function MarketingLayout() {
         Skip to content
       </a>
       <MarketingNavbar tone="light" />
-      <main id="main" className="flex-1" key={pathname.split('/').slice(0, 3).join('/')}>
-        <Suspense fallback={<div className="min-h-dvh" aria-busy />}>
-          <Outlet />
-        </Suspense>
+      <main id="main" className="flex-1">
+        {/* Each page eases in rather than snapping; reduced motion is honoured by MotionConfig. */}
+        <motion.div key={pathname} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+          <Suspense fallback={<div className="min-h-dvh" aria-busy />}>
+            <Outlet />
+          </Suspense>
+        </motion.div>
       </main>
       <MarketingFooter />
     </div>

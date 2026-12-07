@@ -1,13 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { Outlet, useNavigate } from 'react-router';
-import { Button } from '@/components/ui/button';
-import { Dialog } from '@/components/ui/dialog';
 import { DemoRequestDialog } from '@/features/landing/components/demo-request-dialog';
-import { PRICING_NOTICE } from '../content/site';
 
 interface PublicActions {
   openDemo: () => void;
-  openPricing: () => void;
   getStarted: () => void;
 }
 
@@ -28,41 +24,18 @@ const preloadLogin = () => import('@/features/authentication/pages/login-page');
 export function PublicShell() {
   const navigate = useNavigate();
   const [demoOpen, setDemoOpen] = useState(false);
-  const [pricingOpen, setPricingOpen] = useState(false);
 
   // Warm the sign-in route so "Get Started" transitions without a loading pause.
   useEffect(() => void preloadLogin(), []);
 
   const openDemo = useCallback(() => setDemoOpen(true), []);
-  const openPricing = useCallback(() => setPricingOpen(true), []);
   const getStarted = useCallback(() => navigate('/login'), [navigate]);
-  const value = useMemo(() => ({ openDemo, openPricing, getStarted }), [openDemo, openPricing, getStarted]);
+  const value = useMemo(() => ({ openDemo, getStarted }), [openDemo, getStarted]);
 
   return (
     <Ctx.Provider value={value}>
       <Outlet />
       <DemoRequestDialog open={demoOpen} onOpenChange={setDemoOpen} />
-      <Dialog
-        open={pricingOpen}
-        onOpenChange={setPricingOpen}
-        title={PRICING_NOTICE.title}
-        size="sm"
-        footer={
-          <>
-            <Button variant="outline" onClick={() => setPricingOpen(false)}>Close</Button>
-            <Button
-              onClick={() => {
-                setPricingOpen(false);
-                setDemoOpen(true);
-              }}
-            >
-              Book a Demo
-            </Button>
-          </>
-        }
-      >
-        <p className="leading-relaxed text-fg">{PRICING_NOTICE.body}</p>
-      </Dialog>
     </Ctx.Provider>
   );
 }

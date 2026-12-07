@@ -37,7 +37,7 @@ function ProductView({ p }: { p: ProductContent }) {
             <PublicButton variant="outline-ink" onClick={openDemo} className="h-14 px-8 text-base">Book a Demo</PublicButton>
           </div>
         </div>
-        <Reveal delay={0.1} from="right">
+        <Reveal delay={0.18} from="right">
           <PreviewImage id={p.heroImage} priority caption crop="aspect-[16/10]" sizes="(min-width:1024px) 58vw, 100vw" />
         </Reveal>
       </section>
@@ -50,7 +50,7 @@ function ProductView({ p }: { p: ProductContent }) {
             <PreviewImage id={p.showcase.image} sizes="(min-width:1024px) 45vw, 100vw" />
           </div>
         </Swoop>
-        <Reveal delay={0.08} from="right" className="order-1 lg:order-2">
+        <Reveal delay={0.14} from="right" className="order-1 lg:order-2">
           <Eyebrow>{p.name === 'Integrations' ? 'Your stack' : 'Built for your workflow'}</Eyebrow>
           <h2 id="showcase-title" className="mk-display mk-h2 mt-6">{p.showcase.headline}</h2>
           <p className="mk-lede mt-5">{p.showcase.body}</p>
@@ -78,7 +78,7 @@ function ProductView({ p }: { p: ProductContent }) {
         </Reveal>
         <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
           {[first, ...rest].map((s, i) => (
-            <Reveal as="li" key={s.title} delay={i * 0.1} from={i === 1 ? 'scale' : i === 0 ? 'left' : 'right'} className="relative border-t border-line pt-6">
+            <Reveal as="li" key={s.title} delay={i * 0.16} from={i === 1 ? 'scale' : i === 0 ? 'left' : 'right'} className="relative border-t border-line pt-6">
               <span className="text-sm font-medium tracking-[0.2em] text-accent" aria-hidden>0{i + 1}</span>
               <h3 className="mt-3 text-xl font-normal text-fg">{s.title}</h3>
               <p className="mt-2 leading-relaxed text-fg-muted">{s.body}</p>
@@ -103,7 +103,7 @@ function Governance() {
         </Reveal>
         <ul className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-5">
           {AGENT_GOVERNANCE.controls.map((c, i) => (
-            <Reveal as="li" key={c.title} delay={i * 0.06} from="scale">
+            <Reveal as="li" key={c.title} delay={i * 0.11} from="scale">
               <IconTile icon={c.icon} className="size-7" />
               <h3 className="mt-3 text-base font-medium text-fg">{c.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">{c.body}</p>

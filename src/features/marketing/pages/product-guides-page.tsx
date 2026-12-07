@@ -14,7 +14,7 @@ const toSearchable = (g: Guide) => ({ title: g.title, keywords: g.keywords, body
 function GuideCard({ g }: { g: Guide }) {
   const cat = categoryById(g.category);
   return (
-    <Link to={`/resources/guides/${g.slug}`} className="group flex h-full flex-col rounded-[var(--radius-md)] border border-line bg-surface-raised p-6 transition-shadow hover:shadow-soft">
+    <Link to={`/resources/guides/${g.slug}`} className="group flex h-full flex-col rounded-[var(--radius-md)] border border-line bg-surface-raised p-6 transition-shadow duration-300 hover:shadow-soft">
       <span className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-fg-subtle">
         <IconTile icon={cat.icon} className="size-5" /> {cat.label}
       </span>
@@ -47,7 +47,7 @@ export default function ProductGuidesPage() {
               type="button"
               aria-pressed={cat === c.id}
               onClick={() => setCat(c.id)}
-              className={cn('min-h-10 rounded-full border px-4 text-sm transition-colors', cat === c.id ? 'border-carbon bg-carbon text-white' : 'border-line-strong text-fg hover:border-carbon')}
+              className={cn('min-h-10 rounded-full border px-4 text-sm transition-colors duration-300', cat === c.id ? 'border-carbon bg-carbon text-white' : 'border-line-strong text-fg hover:border-carbon')}
             >
               {c.label}
             </button>
@@ -60,7 +60,7 @@ export default function ProductGuidesPage() {
           <h2 id="feat-title" className="text-sm font-medium uppercase tracking-[0.2em] text-fg-muted">Featured</h2>
           <ul className="mt-5 grid gap-5 md:grid-cols-3">
             {featured.map((g, i) => (
-              <Reveal as="li" key={g.slug} delay={i * 0.06}><GuideCard g={g} /></Reveal>
+              <Reveal as="li" key={g.slug} delay={i * 0.11}><GuideCard g={g} /></Reveal>
             ))}
           </ul>
         </section>

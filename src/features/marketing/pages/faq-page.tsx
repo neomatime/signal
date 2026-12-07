@@ -15,7 +15,7 @@ import { useSeo } from '../lib/use-seo';
 
 const JSON_LD = faqJsonLd();
 
-function Question({ item, open, onToggle }: { item: FaqItem; open: boolean; onToggle: () => void }) {
+export function Question({ item, open, onToggle }: { item: FaqItem; open: boolean; onToggle: () => void }) {
   const { openDemo } = usePublicActions();
   const id = useId();
   return (
@@ -23,14 +23,14 @@ function Question({ item, open, onToggle }: { item: FaqItem; open: boolean; onTo
       <h3>
         <button type="button" aria-expanded={open} aria-controls={`${id}-a`} id={`${id}-q`} onClick={onToggle} className="flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left text-lg text-fg">
           {item.question}
-          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} className="flex shrink-0">
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.35 }} className="flex shrink-0">
             <ChevronDown className="size-5 text-fg-muted" strokeWidth={1.5} aria-hidden />
           </motion.span>
         </button>
       </h3>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }} className="overflow-hidden">
+          <motion.div id={`${id}-a`} role="region" aria-labelledby={`${id}-q`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
             <p className="max-w-3xl pb-4 leading-relaxed text-fg-muted">{item.answer}</p>
             {item.link && (
               <p className="pb-6">
@@ -77,7 +77,7 @@ export default function FaqPage() {
                 role="tab"
                 aria-selected={cat === c.id}
                 onClick={() => { setCat(c.id); setOpenId(null); }}
-                className={cn('flex min-h-12 shrink-0 items-center gap-3 rounded-[var(--radius-md)] border px-4 py-3 text-left transition-colors lg:w-full', cat === c.id ? 'border-carbon bg-surface-raised text-fg' : 'border-transparent text-fg-muted hover:text-fg')}
+                className={cn('flex min-h-12 shrink-0 items-center gap-3 rounded-[var(--radius-md)] border px-4 py-3 text-left transition-colors duration-300 lg:w-full', cat === c.id ? 'border-carbon bg-surface-raised text-fg' : 'border-transparent text-fg-muted hover:text-fg')}
               >
                 <IconTile icon={c.icon} className="size-5" />
                 <span className="whitespace-nowrap lg:whitespace-normal">{c.label}</span>

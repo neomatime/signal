@@ -145,8 +145,8 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         id: 'plans',
         question: 'What plans does SIGNAL offer?',
-        answer: 'Plans and pricing have not been finalised, so none are published here. The Billing & Plan panel inside the prototype is illustrative only. Book a demo and the team can walk you through options as they are confirmed.',
-        link: { label: 'Book a demo', to: 'demo' },
+        answer: 'SIGNAL has four plans: Starter, Growth, Scale and Enterprise, priced in South African rand excluding VAT. Self-service payment is not open yet, so book a demo to talk through starting a plan.',
+        link: { label: 'See the plans', to: '/pricing' },
       },
       {
         id: 'billing-details',

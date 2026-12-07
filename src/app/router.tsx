@@ -32,6 +32,7 @@ const LandingPage = lazy(() => import('@/features/landing/pages/landing-page'));
 const LoginPage = lazy(() => import('@/features/authentication/pages/login-page'));
 const ProductPage = lazy(() => import('@/features/marketing/pages/product-page'));
 const SolutionPage = lazy(() => import('@/features/marketing/pages/solution-page'));
+const PricingPage = lazy(() => import('@/features/marketing/pages/pricing-page'));
 const GettingStartedPage = lazy(() => import('@/features/marketing/pages/getting-started-page'));
 const ProductGuidesPage = lazy(() => import('@/features/marketing/pages/product-guides-page'));
 const GuidePage = lazy(() => import('@/features/marketing/pages/guide-page'));
@@ -61,6 +62,7 @@ export const router = createBrowserRouter([
         children: [
           ...PRODUCTS.map((p) => ({ path: p.path, element: <ProductPage slug={p.slug} /> })),
           ...SOLUTIONS.map((s) => ({ path: s.path, element: <SolutionPage slug={s.slug} /> })),
+          { path: '/pricing', element: <PricingPage /> },
           { path: '/resources/getting-started', element: <GettingStartedPage /> },
           { path: '/resources/product-guides', element: <ProductGuidesPage /> },
           { path: '/resources/guides/:slug', element: <GuidePage /> },

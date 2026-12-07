@@ -109,7 +109,7 @@ test.describe('responsive: no horizontal scroll', () => {
   for (const width of [375, 768, 1024, 1440, 1920]) {
     test(`${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      for (const path of ['/', '/product/integrations', '/solutions/marketing-teams', '/resources/getting-started', '/resources/product-guides', '/resources/faq', '/resources/whats-new', `/resources/guides/${GUIDES[0].slug}`]) {
+      for (const path of ['/', '/pricing', '/product/integrations', '/solutions/marketing-teams', '/resources/getting-started', '/resources/product-guides', '/resources/faq', '/resources/whats-new', `/resources/guides/${GUIDES[0].slug}`]) {
         await page.goto(path);
         await page.waitForLoadState('networkidle');
         await noHorizontalScroll(page);
@@ -247,4 +247,43 @@ test('reduced motion: content is visible without animation', async ({ browser })
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await expect(page.getByRole('heading', { name: /How teams use Content Studio/ })).toBeVisible();
   await ctx.close();
+});
+
+test.describe('pricing', () => {
+  test('shows the four plans with the supplied prices and Growth highlighted', async ({ page }) => {
+    await page.goto('/pricing');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Simple pricing for modern marketing teams.');
+    for (const [name, price] of [['Starter', 'R1,499'], ['Growth', 'R3,999'], ['Scale', 'R7,999']]) {
+      await expect(page.getByRole('article', { name }).getByText(price)).toBeVisible();
+    }
+    await expect(page.getByRole('article', { name: 'Enterprise' }).getByText('Let’s talk')).toBeVisible();
+    await expect(page.getByRole('article', { name: 'Growth' }).getByText('Most popular')).toBeVisible();
+    await expect(page.getByText(/Prices exclude VAT/)).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Main' }).locator('[data-active-indicator]')).toHaveCount(1);
+  });
+
+  test('annual billing shows the 15% discounted monthly price', async ({ page }) => {
+    await page.goto('/pricing');
+    await page.getByRole('button', { name: /Annual/ }).click();
+    await expect(page.getByRole('article', { name: 'Growth' }).getByText('R3,399')).toBeVisible();
+    await expect(page.getByRole('article', { name: 'Starter' }).getByText('R1,274')).toBeVisible();
+    await expect(page.getByRole('article', { name: 'Starter' }).getByText(/Billed annually/)).toBeVisible();
+    await page.getByRole('button', { name: 'Monthly' }).click();
+    await expect(page.getByRole('article', { name: 'Growth' }).getByText('R3,999')).toBeVisible();
+  });
+
+  test('plan buttons reach the sign-in and the demo request', async ({ page }) => {
+    await page.goto('/pricing');
+    await page.getByRole('button', { name: 'Talk to Sales: Enterprise' }).click();
+    await expect(page.getByRole('dialog', { name: 'Book a demo' })).toBeVisible();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    await page.getByRole('button', { name: 'Get Started: Growth' }).click();
+    await expect(page).toHaveURL(/\/login$/);
+  });
+
+  test('common questions open and answer', async ({ page }) => {
+    await page.goto('/pricing');
+    await page.getByRole('button', { name: 'How does billing work?' }).click();
+    await expect(page.getByRole('region', { name: 'How does billing work?' })).toBeVisible();
+  });
 });
