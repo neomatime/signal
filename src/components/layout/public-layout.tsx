@@ -16,17 +16,17 @@ export const PUBLIC_BACKGROUNDS = {
 export function PublicLayout() {
   const location = useLocation();
   const outlet = useOutlet();
-  const setPublicSurface = useUiStore((s) => s.setPublicSurface);
+  const setPublicTone = useUiStore((s) => s.setPublicTone);
   const scene = location.pathname === '/login' ? 'login' : 'landing';
 
   useLayoutEffect(() => {
-    setPublicSurface(true);
+    setPublicTone('dark');
     document.documentElement.style.backgroundColor = 'var(--public-navy)';
     return () => {
-      setPublicSurface(false);
+      setPublicTone(null);
       document.documentElement.style.backgroundColor = '';
     };
-  }, [setPublicSurface]);
+  }, [setPublicTone]);
 
   return (
     <div className="public-surface relative isolate min-h-dvh overflow-x-hidden">

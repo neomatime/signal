@@ -2,7 +2,8 @@
  * SIGNAL design tokens — "Signal Frequency" palette.
  * Raw brand colours are fixed; semantic tokens switch per theme.
  */
-:root {
+:root,
+[data-theme='light'] {
   /* Brand palette */
   --signal-vermilion: #f05a40;
   --signal-carbon: #17191f;

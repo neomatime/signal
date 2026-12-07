@@ -3,10 +3,12 @@ import { LoaderCircle } from 'lucide-react';
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
-type Variant = 'primary' | 'outline';
+type Variant = 'primary' | 'outline' | 'outline-ink';
 const VARIANTS: Record<Variant, string> = {
   primary: 'bg-vermilion text-white hover:bg-[#f86a51] active:bg-deep-vermilion shadow-[0_10px_30px_-14px_rgba(240,90,64,0.65)]',
   outline: 'border border-white/70 text-white hover:border-white hover:bg-white/[0.06] active:bg-white/[0.1]',
+  // For ivory surfaces.
+  'outline-ink': 'border border-carbon/70 text-carbon hover:border-carbon hover:bg-carbon/[0.05] active:bg-carbon/[0.09]',
 };
 
 /** Buttons for the dark public pages (the app's Button keeps its ivory styling). */

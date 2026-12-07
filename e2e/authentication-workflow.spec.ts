@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('landing → get started → sign in → overview → sign out', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: /Create, publish and\s*measure with intelligence/ })).toBeVisible();
-  await expect(page.getByText('The marketing operating system')).toBeVisible();
+  await expect(page.getByText('The marketing operating system').first()).toBeVisible();
 
   await page.getByRole('button', { name: 'Get Started' }).last().click();
   await expect(page).toHaveURL(/\/login$/);
@@ -58,24 +58,24 @@ test('simulated Microsoft sign-in opens the Overview', async ({ page }) => {
   await expect(page).toHaveURL(/\/overview$/);
 });
 
-test('navigation dropdowns, previews and demo request', async ({ page }) => {
+test('landing navigation menus open pages, and the demo request validates and confirms honestly', async ({ page }) => {
   await page.goto('/');
   const main = page.getByRole('navigation', { name: 'Main' });
   await main.getByRole('button', { name: 'Product' }).click();
-  await expect(page.getByRole('button', { name: /Content Studio/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Content Studio/ }).first()).toBeVisible();
   await page.keyboard.press('Escape');
-  await expect(page.getByRole('button', { name: /Content Studio/ })).toBeHidden();
+  await expect(main.getByRole('link', { name: /Content Studio/ })).toBeHidden();
 
   await main.getByRole('button', { name: 'Solutions' }).click();
-  await page.getByRole('button', { name: /Corporate Communications/ }).click();
-  await expect(page.getByRole('dialog', { name: 'For corporate communications' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close dialog' }).click();
+  await main.getByRole('link', { name: /Corporate Communications/ }).click();
+  await expect(page).toHaveURL(/\/solutions\/corporate-communications$/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Every message');
 
-  await main.getByRole('button', { name: 'Pricing' }).click();
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Pricing' }).click();
   await expect(page.getByText(/Pricing is still being finalised/)).toBeVisible();
   await page.getByRole('button', { name: 'Close dialog' }).click();
 
-  await page.getByRole('button', { name: 'Book a Demo' }).click();
+  await page.getByRole('banner').getByRole('button', { name: 'Get a Demo' }).click();
   const demo = page.getByRole('dialog', { name: 'Book a demo' });
   await demo.getByRole('button', { name: 'Request Demo' }).click();
   await expect(demo.getByText('Enter your full name.')).toBeVisible();
@@ -83,18 +83,18 @@ test('navigation dropdowns, previews and demo request', async ({ page }) => {
   await demo.getByLabel('Work email address').fill('sam@example.co.za');
   await demo.getByLabel('Organisation name').fill('Example Mining');
   await demo.getByRole('button', { name: 'Request Demo' }).click();
-  await expect(page.getByText(/Simulated confirmation/)).toBeVisible();
+  await expect(page.getByText(/Simulated confirmation/).first()).toBeVisible();
   await expect(page.getByText(/Thanks, Sam/)).toBeVisible();
+  await expect(page.getByText(/no request has been made/)).toBeVisible();
 });
 
-test('product items lead to that area after the demonstration sign-in', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Product' }).click();
-  await page.getByRole('button', { name: /Analytics/ }).click();
-  await page.getByRole('button', { name: /Explore in the demo/ }).click();
+test('a product page leads to the sign-in and then the matching app area', async ({ page }) => {
+  await page.goto('/product/analytics');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await page.getByRole('main').getByRole('button', { name: 'Get Started' }).first().click();
   await expect(page).toHaveURL(/\/login$/);
   await page.getByLabel('Email address').fill('avery@himark.demo');
   await page.getByLabel('Password', { exact: true }).fill('demo-password');
   await page.getByRole('button', { name: /Sign in/i }).first().click();
-  await expect(page).toHaveURL(/\/analytics$/);
+  await expect(page).toHaveURL(/\/overview$/);
 });

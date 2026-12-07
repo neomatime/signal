@@ -33,9 +33,17 @@ The demo sign-in accepts any email address with a password of 8 or more characte
 ## What's inside
 
 - **Landing page** (`/`) and **sign-in** (`/login`): a dark navy public identity built on the supplied background artwork.
-  - Animated navigation dropdowns with short informational previews.
-  - A simulated demo request form.
+  - Navigation menus that open real pages, a simulated demo request form and a Pricing notice (no prices are published).
+  - Below the hero: an Overview preview, a SIGNAL AI introduction, the connected workflow, a closing call to action and the global footer.
   - The two backgrounds crossfade when moving between the pages.
+
+- **Public website** (light, ivory): 15 supporting pages plus guide and release detail pages, `/privacy` and `/terms` notices.
+  - Product: `/product/{content-studio,content-calendar,ai-agent,campaign-management,analytics,integrations}`
+  - Solutions: `/solutions/{marketing-teams,corporate-communications,brand-management,marketing-automation,content-management}`
+  - Resources: `/resources/{getting-started,product-guides,faq,whats-new}`, `/resources/guides/:slug`, `/resources/releases/:slug`
+  - Content is plain data in `src/features/marketing/content/` (no React), so the build can reuse it for per-page metadata and `sitemap.xml` (`vite-plugin-seo.ts`).
+  - Previews are real captures of the app with illustrative data: `node scripts/capture-previews.mjs` then `scripts/encode-previews.sh`. Release notes come from git history, identified by build (commit), never invented version numbers.
+  - Design references live in `design-references/` (not shipped). `node scripts/measure-performance.mjs` reports LCP, CLS and transfer size against a running preview.
 
 - **Overview**: KPIs, cumulative reach, channel performance, upcoming content and recent activity.
 - **Content Studio**: an AI composer, a content library with search, filters, sorting and pagination, an editor with an approval workflow, a brand library and templates.

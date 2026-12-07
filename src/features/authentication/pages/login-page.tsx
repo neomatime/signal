@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
+import { useSeo } from '@/features/marketing/lib/use-seo';
 import { useAppTheme } from '@/hooks/use-theme';
 import { useAuthentication } from '../hooks/use-authentication';
 import { AuthenticationHeader } from '../components/authentication-header';
@@ -20,9 +21,7 @@ export default function LoginPage() {
   const from = (location.state as { from?: string } | null)?.from;
   const target = from && from !== '/login' && from !== '/' ? from : '/overview';
 
-  useEffect(() => {
-    document.title = 'Sign in — SIGNAL.';
-  }, []);
+  useSeo({ title: 'Sign in — SIGNAL.', description: 'Sign in to the SIGNAL demonstration workspace.', path: '/login', noindex: true });
 
   // Hand-off timing is driven by a timer (not animation callbacks) so it always completes,
   // including with reduced motion or a throttled background tab.

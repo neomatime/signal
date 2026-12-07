@@ -42,8 +42,8 @@ export function DemoRequestDialog({ open, onOpenChange }: { open: boolean; onOpe
     <Dialog
       open={open}
       onOpenChange={close}
-      title={sentTo ? 'Request received' : 'Book a demo'}
-      description={sentTo ? 'Simulated confirmation — this prototype doesn’t send any information.' : 'Tell us a little about you and we’ll arrange a walkthrough of SIGNAL.'}
+      title={sentTo ? 'Simulated confirmation' : 'Book a demo'}
+      description={sentTo ? 'This prototype doesn’t send any information.' : 'Tell us a little about you and we’ll arrange a walkthrough of SIGNAL.'}
       footer={
         sentTo ? (
           <Button onClick={() => close(false)}>Done</Button>
@@ -60,8 +60,8 @@ export function DemoRequestDialog({ open, onOpenChange }: { open: boolean; onOpe
           <motion.div key="done" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex gap-4 py-2" role="status">
             <CheckCircle2 className="size-7 shrink-0 text-accent" strokeWidth={1.5} />
             <div>
-              <p className="text-fg">Thanks, {sentTo}. Your demo request has been recorded.</p>
-              <p className="mt-2 text-sm text-fg-muted">This is a demonstration: no email was sent and your details weren’t stored or shared. In the live product, the HIMARK team would contact you to arrange a time.</p>
+              <p className="text-fg">Thanks, {sentTo}. This was a demonstration, so no request has been made.</p>
+              <p className="mt-2 text-sm text-fg-muted">No email was sent and your details weren’t stored or shared. Once demo booking is live, the HIMARK team would contact you to arrange a time.</p>
             </div>
           </motion.div>
         ) : (

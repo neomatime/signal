@@ -1,16 +1,19 @@
 import { create } from 'zustand';
 
+/** Which public identity is on screen: the dark cinematic landing/sign-in, or the light ivory marketing pages. */
+export type PublicTone = 'dark' | 'light';
+
 interface UiState {
   searchOpen: boolean;
   setSearchOpen: (open: boolean) => void;
-  /** True while a public page (landing, sign-in) is mounted — they always use the dark navy identity. */
-  publicSurface: boolean;
-  setPublicSurface: (on: boolean) => void;
+  /** Set while a public page is mounted; forces that tone regardless of the signed-in user's theme preference. */
+  publicTone: PublicTone | null;
+  setPublicTone: (tone: PublicTone | null) => void;
 }
 
 export const useUiStore = create<UiState>()((set) => ({
   searchOpen: false,
   setSearchOpen: (searchOpen) => set({ searchOpen }),
-  publicSurface: false,
-  setPublicSurface: (publicSurface) => set({ publicSurface }),
+  publicTone: null,
+  setPublicTone: (publicTone) => set({ publicTone }),
 }));

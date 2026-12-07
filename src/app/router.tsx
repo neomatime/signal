@@ -3,6 +3,10 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import { AppShell } from '@/components/layout/app-shell';
 import { PublicLayout } from '@/components/layout/public-layout';
 import { DemoRouteGuard } from '@/features/authentication/components/demo-route-guard';
+import { MarketingLayout } from '@/features/marketing/components/marketing-layout';
+import { PublicShell } from '@/features/marketing/components/public-shell';
+import { PRODUCTS } from '@/features/marketing/content/products';
+import { SOLUTIONS } from '@/features/marketing/content/solutions';
 import { RouteError } from './route-error';
 
 // Route-level code splitting: every page is lazily loaded.
@@ -26,16 +30,47 @@ const SettingsPage = lazy(() => import('@/features/settings/pages/settings-page'
 const ProfilePage = lazy(() => import('@/features/profile/pages/profile-page'));
 const LandingPage = lazy(() => import('@/features/landing/pages/landing-page'));
 const LoginPage = lazy(() => import('@/features/authentication/pages/login-page'));
+const ProductPage = lazy(() => import('@/features/marketing/pages/product-page'));
+const SolutionPage = lazy(() => import('@/features/marketing/pages/solution-page'));
+const GettingStartedPage = lazy(() => import('@/features/marketing/pages/getting-started-page'));
+const ProductGuidesPage = lazy(() => import('@/features/marketing/pages/product-guides-page'));
+const GuidePage = lazy(() => import('@/features/marketing/pages/guide-page'));
+const FaqPage = lazy(() => import('@/features/marketing/pages/faq-page'));
+const WhatsNewPage = lazy(() => import('@/features/marketing/pages/whats-new-page'));
+const ReleasePage = lazy(() => import('@/features/marketing/pages/release-page'));
+const LegalPage = lazy(() => import('@/features/marketing/pages/legal-page'));
 const NotFoundPage = lazy(() => import('./not-found-page'));
 
 export const router = createBrowserRouter([
-  // Public pages share one layout so their backgrounds crossfade between routes.
+  // Public pages share one shell (demo + pricing dialogs). The dark landing/sign-in scene and the light
+  // marketing pages are separate layouts beneath it.
   {
-    element: <PublicLayout />,
+    element: <PublicShell />,
     errorElement: <RouteError />,
     children: [
-      { path: '/', element: <LandingPage /> },
-      { path: '/login', element: <LoginPage /> },
+      {
+        // Public pages share one layout so their backgrounds crossfade between routes.
+        element: <PublicLayout />,
+        children: [
+          { path: '/', element: <LandingPage /> },
+          { path: '/login', element: <LoginPage /> },
+        ],
+      },
+      {
+        element: <MarketingLayout />,
+        children: [
+          ...PRODUCTS.map((p) => ({ path: p.path, element: <ProductPage slug={p.slug} /> })),
+          ...SOLUTIONS.map((s) => ({ path: s.path, element: <SolutionPage slug={s.slug} /> })),
+          { path: '/resources/getting-started', element: <GettingStartedPage /> },
+          { path: '/resources/product-guides', element: <ProductGuidesPage /> },
+          { path: '/resources/guides/:slug', element: <GuidePage /> },
+          { path: '/resources/faq', element: <FaqPage /> },
+          { path: '/resources/whats-new', element: <WhatsNewPage /> },
+          { path: '/resources/releases/:slug', element: <ReleasePage /> },
+          { path: '/privacy', element: <LegalPage kind="privacy" /> },
+          { path: '/terms', element: <LegalPage kind="terms" /> },
+        ],
+      },
     ],
   },
   { path: '/sign-in', element: <Navigate to="/login" replace /> },

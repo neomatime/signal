@@ -1,0 +1,101 @@
+/*
+ * Public marketing pages — "premium editorial minimalism".
+ * Built on the existing SIGNAL tokens (ivory, carbon, vermilion). Only layout, rhythm and a few
+ * shared patterns live here; colour always comes from tokens so the app's identity is untouched.
+ */
+
+.mk-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5.5vw, 96px);
+}
+
+/* Uppercase, tracked label with the short vermilion rule used across the approved designs. */
+.mk-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.mk-eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 2px;
+  flex: none;
+  background: var(--accent);
+}
+
+/* Large, lightweight display type. */
+.mk-display {
+  font-weight: 300;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+.mk-h1 {
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
+}
+.mk-h2 {
+  font-size: clamp(1.85rem, 2.9vw, 2.75rem);
+  line-height: 1.1;
+}
+.mk-lede {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--fg-muted);
+  text-wrap: pretty;
+}
+
+/* Product preview frame: a real screenshot of the app, quietly lifted off the page. */
+.mk-frame {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  box-shadow: 0 1px 2px rgba(23, 25, 31, 0.04), 0 40px 80px -42px rgba(23, 25, 31, 0.38);
+}
+
+/* Text link with an arrow that nudges on hover. */
+.mk-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--accent-strong);
+  transition: color 160ms ease;
+}
+.mk-link:hover {
+  color: var(--accent);
+}
+.mk-link svg {
+  transition: transform 200ms var(--ease-entrance, cubic-bezier(0.16, 1, 0.3, 1));
+}
+.mk-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Keep long pages from jumping when fonts load. */
+.mk-page {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Visible keyboard focus on the marketing pages. */
+.mk-page :focus-visible,
+.public-surface .mk-light :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-link svg {
+    transition: none;
+  }
+}

@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { Suspense, useEffect, useRef } from 'react';
 import { ScrollRestoration, useLocation, useOutlet } from 'react-router';
+import { useSeo } from '@/features/marketing/lib/use-seo';
 import { SearchDialog } from '@/components/shared/search-dialog';
 import { pageVariants } from '@/config/motion.config';
 import { schedulingService } from '@/services';
@@ -14,9 +15,8 @@ export function AppShell() {
   const mainRef = useRef<HTMLElement>(null);
   const first = useRef(true);
 
-  useEffect(() => {
-    document.title = 'SIGNAL. — Make your presence felt.';
-  }, []);
+  // The workspace is not for search engines; this also clears any indexable tags left by public pages.
+  useSeo({ title: 'SIGNAL. — Make your presence felt.', description: 'The SIGNAL demonstration workspace.', path: location.pathname, noindex: true });
 
   // Simulated scheduler: publish due posts while the app is open (no real background execution).
   useEffect(() => {
